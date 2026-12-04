@@ -39,6 +39,8 @@ foreach ($file in @("item_texture.json", "terrain_texture.json")) {
 [void]$valid.Add("blocks/grass_side_carried")
 [void]$valid.Add("blocks/slime")
 [void]$valid.Add("blocks/honey_side")
+[void]$valid.Add("blocks/dispenser_front_horizontal")
+[void]$valid.Add("blocks/dropper_front_horizontal")
 "bedrock valid paths: $($valid.Count)"
 [System.IO.File]::WriteAllText("$res\valid-textures.txt", (($valid | Sort-Object) -join "`n") + "`n")
 
@@ -209,6 +211,10 @@ $explicit = @{
     "block/red_mushroom"        = "blocks/mushroom_red"
     "block/lilac_top"           = "blocks/double_plant_syringa_top"
     "block/sunflower_front"     = "blocks/double_plant_sunflower_top"
+    "block/dispenser_front"     = "blocks/dispenser_front_horizontal"
+    "block/dropper_front"       = "blocks/dropper_front_horizontal"
+    "item/clock_16"             = "items/clock_item"
+    "item/compass_00"           = "items/compass_item"
     "block/peony_top"           = "blocks/double_plant_paeonia_top"
     "block/rose_bush_top"       = "blocks/double_plant_rose_top"
     "item/pointed_dripstone"    = "blocks/pointed_dripstone_down_base"
