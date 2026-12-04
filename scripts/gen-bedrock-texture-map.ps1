@@ -24,23 +24,21 @@ New-Item -ItemType Directory -Force -Path $res | Out-Null
 
 $valid = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
 foreach ($file in @("item_texture.json", "terrain_texture.json")) {
-    $json = Get-Content "$work\$file" -Raw | ConvertFrom-Json
-    foreach ($prop in $json.texture_data.PSObject.Properties) {
-        $value = $prop.Value.textures
-        $paths = switch ($value) {
-            { $_ -is [string] } { , @($_) }
-            { $_ -is [array] }  { $_ }
-            default             { if ($value.PSObject.Properties["path"]) { , @($value.path) } else { , @() } }
-        }
-        foreach ($path in $paths) {
-            if ($path -notmatch '^textures/(items|blocks)/[^/]+(/[^/]+)*$') { continue }
-            [void]$valid.Add($path.Substring("textures/".Length))
-        }
+    # Scan the raw JSON instead of parsing it: texture entries come as strings, arrays,
+    # objects with "path", and arrays of tinted objects - the regex catches every shape.
+    $raw = Get-Content "$work\$file" -Raw
+    foreach ($m in [regex]::Matches($raw, '"(textures/(?:items|blocks)/[^"\r\n]+)"')) {
+        $path = $m.Groups[1].Value
+        if ($path -notmatch '^textures/(items|blocks)/[^/]+(/[^/]+)*$') { continue }
+        [void]$valid.Add($path.Substring("textures/".Length))
     }
 }
 # Files that exist in the vanilla resource pack but are not aliased in either texture
-# json (verified by fetching the raw file): the pre-colored carried grass side.
+# json (verified by fetching the raw file): the pre-colored carried grass side, slime
+# and honey block textures.
 [void]$valid.Add("blocks/grass_side_carried")
+[void]$valid.Add("blocks/slime")
+[void]$valid.Add("blocks/honey_side")
 "bedrock valid paths: $($valid.Count)"
 [System.IO.File]::WriteAllText("$res\valid-textures.txt", (($valid | Sort-Object) -join "`n") + "`n")
 
@@ -144,6 +142,75 @@ $explicit = @{
     "block/bricks"              = "blocks/brick"
     "block/poppy"               = "blocks/flower_rose"
     "block/grass_block_side"    = "blocks/grass_side_carried"
+    "block/nether_bricks"       = "blocks/nether_brick"
+    "block/red_nether_bricks"   = "blocks/red_nether_brick"
+    "block/end_stone_bricks"    = "blocks/end_bricks"
+    "block/andesite"            = "blocks/stone_andesite"
+    "block/granite"             = "blocks/stone_granite"
+    "block/diorite"             = "blocks/stone_diorite"
+    "block/polished_basalt"     = "blocks/polished_basalt_side"
+    "block/stone_bricks"        = "blocks/stonebrick"
+    "block/mossy_stone_bricks"  = "blocks/stonebrick_mossy"
+    "block/cracked_stone_bricks" = "blocks/stonebrick_cracked"
+    "block/sandstone"           = "blocks/sandstone_normal"
+    "block/cut_sandstone"       = "blocks/sandstone_smooth"
+    "block/red_sandstone"       = "blocks/red_sandstone_normal"
+    "block/packed_ice"          = "blocks/ice_packed"
+    "block/mossy_cobblestone"   = "blocks/cobblestone_mossy"
+    "block/terracotta"          = "blocks/hardened_clay"
+    "block/rooted_dirt"         = "blocks/dirt_with_roots"
+    "block/short_grass"         = "blocks/tallgrass"
+    "block/sugar_cane"          = "blocks/reeds"
+    "block/lily_pad"            = "blocks/waterlily"
+    "block/kelp"                = "items/kelp"
+    "block/item_frame"          = "items/item_frame"
+    "block/comparator"          = "items/comparator"
+    "block/repeater"            = "items/repeater"
+    "block/prismarine"          = "blocks/prismarine_rough"
+    "block/dark_prismarine"     = "blocks/prismarine_dark"
+    "block/torch"               = "blocks/torch_on"
+    "block/redstone_torch"      = "blocks/redstone_torch_off"
+    "block/redstone_lamp"       = "blocks/redstone_lamp_off"
+    "block/rail"                = "blocks/rail_normal"
+    "block/powered_rail"        = "blocks/rail_golden"
+    "block/detector_rail"       = "blocks/rail_detector"
+    "block/activator_rail"      = "blocks/rail_activator"
+    "block/dark_oak_log"        = "blocks/log_big_oak"
+    "block/mangrove_log"        = "blocks/mangrove_log_side"
+    "block/cherry_log"          = "blocks/cherry_log_side"
+    "block/pale_oak_log"        = "blocks/pale_oak_log_side"
+    "block/poplar_log"          = "blocks/poplar_log_side"
+    "block/crimson_planks"      = "blocks/huge_fungus/crimson_planks"
+    "block/warped_planks"       = "blocks/huge_fungus/warped_planks"
+    "block/crimson_stem"        = "blocks/huge_fungus/crimson_log_side"
+    "block/warped_stem"         = "blocks/huge_fungus/warped_stem_side"
+    "block/crimson_nylium"      = "blocks/crimson_nylium_side"
+    "block/warped_nylium"       = "blocks/warped_nylium_side"
+    "block/cobweb"              = "blocks/web"
+    "block/note_block"          = "blocks/noteblock"
+    "block/deepslate"           = "blocks/deepslate/deepslate"
+    "block/cobbled_deepslate"   = "blocks/deepslate/cobbled_deepslate"
+    "block/deepslate_bricks"    = "blocks/deepslate/deepslate_bricks"
+    "block/deepslate_tiles"     = "blocks/deepslate/deepslate_tiles"
+    "block/polished_deepslate"  = "blocks/deepslate/polished_deepslate"
+    "block/chiseled_deepslate"  = "blocks/deepslate/chiseled_deepslate"
+    "block/dandelion"           = "blocks/flower_dandelion"
+    "block/allium"              = "blocks/flower_allium"
+    "block/blue_orchid"         = "blocks/flower_blue_orchid"
+    "block/cornflower"          = "blocks/flower_cornflower"
+    "block/lily_of_the_valley"  = "blocks/flower_lily_of_the_valley"
+    "block/oxeye_daisy"         = "blocks/flower_oxeye_daisy"
+    "block/dark_oak_planks"     = "blocks/planks_big_oak"
+    "block/slime_block"         = "blocks/slime"
+    "block/honey_block_side"    = "blocks/honey_side"
+    "block/flowering_azalea_leaves" = "blocks/azalea_leaves_flowers"
+    "block/brown_mushroom"      = "blocks/mushroom_brown"
+    "block/red_mushroom"        = "blocks/mushroom_red"
+    "block/lilac_top"           = "blocks/double_plant_syringa_top"
+    "block/sunflower_front"     = "blocks/double_plant_sunflower_top"
+    "block/peony_top"           = "blocks/double_plant_paeonia_top"
+    "block/rose_bush_top"       = "blocks/double_plant_rose_top"
+    "item/pointed_dripstone"    = "blocks/pointed_dripstone_down_base"
 }
 
 # Pattern rules run in order; the first rule whose generated candidate exists in the
@@ -186,6 +253,13 @@ $patterns = @(
     @{ rx = '^(\w+)_stained_glass$';                          fmt = "blocks/glass_{0}" }
     @{ rx = '^(\w+)_terracotta$';                             fmt = "blocks/hardened_clay_stained_{0}" }
     @{ rx = '^(\w+)_log$';                                    fmt = "blocks/log_{0}" }
+    @{ rx = '^(\w+)_log$';                                    fmt = "blocks/{0}_log_side" }
+    @{ rx = '^stripped_(\w+)_log$';                           fmt = "blocks/stripped_{0}_log" }
+    @{ rx = '^stripped_(\w+)_log$';                           fmt = "blocks/stripped_{0}_log_side" }
+    @{ rx = '^stripped_(\w+)_stem$';                          fmt = "blocks/huge_fungus/stripped_{0}_stem_side" }
+    @{ rx = '^polished_(andesite|granite|diorite)$';          fmt = "blocks/stone_{0}_smooth" }
+    @{ rx = '^(\w+)_sapling$';                                fmt = "blocks/sapling_{0}" }
+    @{ rx = '^(\w+)_tulip$';                                  fmt = "blocks/flower_tulip_{0}" }
     @{ rx = '^(\w+)_leaves$';                                 fmt = "blocks/leaves_{0}" }
     @{ rx = '^(\w+)_planks$';                                 fmt = "blocks/planks_{0}" }
 )

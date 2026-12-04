@@ -1181,6 +1181,7 @@ blocks/water_flow
 blocks/water_flow_grey
 blocks/water_still
 blocks/water_still_grey
+blocks/waterlily
 blocks/weathered_chiseled_copper
 blocks/weathered_copper
 blocks/weathered_copper_bars
