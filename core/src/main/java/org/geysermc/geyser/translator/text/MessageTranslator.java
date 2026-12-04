@@ -185,7 +185,7 @@ public class MessageTranslator {
 
     /* ===== Java -> Bedrock conversion ===== */
 
-    private static Component stripObjectComponents(Component component) {
+    public static Component stripObjectComponents(Component component) {
         List<Component> kept = new ArrayList<>();
         for (Component child : component.children()) {
             kept.add(stripObjectComponents(child));

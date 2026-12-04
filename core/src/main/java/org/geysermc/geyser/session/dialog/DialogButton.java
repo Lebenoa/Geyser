@@ -31,6 +31,7 @@ import org.geysermc.cumulus.util.FormImage;
 import org.geysermc.geyser.registry.java.JavaRegistryProvider;
 import org.geysermc.geyser.session.dialog.action.DialogAction;
 import org.geysermc.geyser.translator.text.MessageTranslator;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,9 +58,16 @@ public record DialogButton(Component label, Optional<FormImage> icon, Optional<D
         if (!(tag instanceof NbtMap map)) {
             return Optional.empty();
         }
+        Object labelTag = map.get("label");
+        Component label = MessageTranslator.stripObjectComponents(MessageTranslator.componentFromNbtTag(labelTag));
+        NbtMap sprite = findSprite(labelTag);
+        Optional<FormImage> icon = iconFromLabel(sprite);
+        if (sprite != null) {
+            label = trimLeadingBlankLines(label, icon.isPresent());
+        }
         return Optional.of(new DialogButton(
-            MessageTranslator.componentFromNbtTag(map.get("label")),
-            iconFromLabel(map.get("label")),
+            label,
+            icon,
             DialogAction.read(registries, map.get("action"))));
     }
 
@@ -68,8 +76,7 @@ public record DialogButton(Component label, Optional<FormImage> icon, Optional<D
      * a sprite inside text, but a SimpleForm button can show an image next to its text, so we surface the first sprite
      * in the label as the button's icon. GeyserMC/Geyser#6499.
      */
-    private static Optional<FormImage> iconFromLabel(Object label) {
-        NbtMap sprite = findSprite(label);
+    private static Optional<FormImage> iconFromLabel(NbtMap sprite) {
         if (sprite == null) {
             return Optional.empty();
         }
@@ -79,10 +86,15 @@ public record DialogButton(Component label, Optional<FormImage> icon, Optional<D
 
     /**
      * Recursively searches a label component for the first atlas sprite ({@code type: "object"} with a {@code sprite}).
+     *
+     * <p>Vanilla serializes atlas sprites without a {@code type} field (verified on 26.3: a sprite component round-trips
+     * as {@code {atlas: "minecraft:items", sprite: "minecraft:item/diamond"}}), so the sprite key itself is the marker:
+     * it is object-specific (player-head objects carry a {@code player} key instead).</p>
      */
     private static NbtMap findSprite(Object tag) {
         if (tag instanceof NbtMap map) {
-            if ("object".equals(map.getString("type", null)) && map.containsKey("sprite")) {
+            // The sprite key is object-specific; player-head objects carry a "player" key instead.
+            if (map.containsKey("sprite")) {
                 return map;
             }
             Object extra = map.get("extra");
@@ -107,7 +119,7 @@ public record DialogButton(Component label, Optional<FormImage> icon, Optional<D
      * an unrecognized sprite resolves to no icon (Bedrock simply renders no image) rather than a wrong one.
      */
     public static Optional<String> spriteTexturePath(String atlas, String sprite) {
-        if (!atlas.equals("minecraft:items") && !atlas.equals("minecraft:blocks")) {
+        if (!atlas.isEmpty() && !atlas.equals("minecraft:items") && !atlas.equals("minecraft:blocks")) {
             return Optional.empty();
         }
         // Sprites may be namespaced (e.g. "minecraft:item/barrier"); we only care about the path.
@@ -128,5 +140,30 @@ public record DialogButton(Component label, Optional<FormImage> icon, Optional<D
             return Optional.empty();
         }
         return Optional.of("textures/" + bedrockCategory + "/" + sprite.substring(slash + 1));
+    }
+
+    /**
+     * A Java button label laid out as sprite + newline + text leaves blank leading lines once the sprite is stripped,
+     * which pushes the Bedrock button text down. Drop those leading blank children; when nothing but blanks remains
+     * and there is no icon to show, keep the original label so the button is not left entirely empty.
+     */
+    private static Component trimLeadingBlankLines(Component label, boolean hasIcon) {
+        List<Component> children = new ArrayList<>(label.children());
+        while (!children.isEmpty()) {
+            String plain;
+            try {
+                plain = PlainTextComponentSerializer.plainText().serialize(children.get(0));
+            } catch (RuntimeException e) {
+                break;
+            }
+            if (!plain.isBlank()) {
+                break;
+            }
+            children.remove(0);
+        }
+        if (children.isEmpty() && !hasIcon) {
+            return label;
+        }
+        return label.children(children);
     }
 }
