@@ -1,3 +1,15 @@
+> [!IMPORTANT]
+> **Independent Forcetus fork of [GeyserMC/Geyser](https://github.com/GeyserMC/Geyser).**
+> **Why this fork exists:** our Paper shop menus are dialogs whose button labels embed atlas
+> item sprites (object components). Java renders them natively; Geyser's dialog translation
+> cannot — Bedrock buttons rendered blank or dumped the sprite reference as text
+> ([#6499](https://github.com/GeyserMC/Geyser/issues/6499)). We ported the fix ourselves
+> because [PR #6502](https://github.com/GeyserMC/Geyser/pull/6502) (sprite → `FormImage.Type.PATH`
+> button icon, object components stripped from Bedrock text) was rejected upstream.
+>
+> **This fork is independent — no PRs will be opened upstream.** We merge upstream `master`
+> into this fork's `master` regularly (weekly workflow + on demand). Everything else is
+> stock Geyser; see the upstream README below.
 <img src="https://geysermc.org/img/geyser-1760-860.png" alt="Geyser" width="600"/>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
