@@ -26,6 +26,7 @@
 package org.geysermc.geyser.translator.text;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.ObjectComponent;
 import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.TranslationArgument;
 import net.kyori.adventure.text.flattener.ComponentFlattener;
@@ -55,6 +56,7 @@ import org.geysermc.mcprotocollib.protocol.data.game.Holder;
 import org.geysermc.mcprotocollib.protocol.data.game.chat.ChatType;
 import org.geysermc.mcprotocollib.protocol.data.game.chat.ChatTypeDecoration;
 
+import java.util.ArrayList;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -183,11 +185,26 @@ public class MessageTranslator {
 
     /* ===== Java -> Bedrock conversion ===== */
 
+    private static Component stripObjectComponents(Component component) {
+        List<Component> kept = new ArrayList<>();
+        for (Component child : component.children()) {
+            kept.add(stripObjectComponents(child));
+        }
+        if (component instanceof ObjectComponent) {
+            // Object components (atlas sprites, player heads) cannot be rendered as Bedrock text and would
+            // otherwise leak their representation (GeyserMC/Geyser#6499); sprites that map to a Bedrock texture
+            // are surfaced as form button icons instead.
+            return Component.empty().style(component.style()).append(kept);
+        }
+        return component.children(kept);
+    }
+
     private static String convertMessage(Component message, String locale, boolean addLeadingResetFormat) {
         // Converting messages is quite a hot path, so the code is a bit less optimized for reading and more optimized for performance.
         try {
             // Translate any components that require it
             message = RENDERER.render(message, locale);
+            message = stripObjectComponents(message);
 
             String legacy = BEDROCK_SERIALIZER.serialize(message);
             int legacyLength = legacy.length();

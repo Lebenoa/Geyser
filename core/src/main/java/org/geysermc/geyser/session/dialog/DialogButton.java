@@ -27,6 +27,7 @@ package org.geysermc.geyser.session.dialog;
 
 import net.kyori.adventure.text.Component;
 import org.cloudburstmc.nbt.NbtMap;
+import org.geysermc.cumulus.util.FormImage;
 import org.geysermc.geyser.registry.java.JavaRegistryProvider;
 import org.geysermc.geyser.session.dialog.action.DialogAction;
 import org.geysermc.geyser.translator.text.MessageTranslator;
@@ -35,7 +36,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public record DialogButton(Component label, Optional<DialogAction> action) {
+public record DialogButton(Component label, Optional<FormImage> icon, Optional<DialogAction> action) {
+
+    public DialogButton(Component label, Optional<DialogAction> action) {
+        this(label, Optional.empty(), action);
+    }
 
     public static List<DialogButton> readList(JavaRegistryProvider registries, List<NbtMap> tag) {
         if (tag == null) {
@@ -52,6 +57,76 @@ public record DialogButton(Component label, Optional<DialogAction> action) {
         if (!(tag instanceof NbtMap map)) {
             return Optional.empty();
         }
-        return Optional.of(new DialogButton(MessageTranslator.componentFromNbtTag(map.get("label")), DialogAction.read(registries, map.get("action"))));
+        return Optional.of(new DialogButton(
+            MessageTranslator.componentFromNbtTag(map.get("label")),
+            iconFromLabel(map.get("label")),
+            DialogAction.read(registries, map.get("action"))));
+    }
+
+    /**
+     * Java allows a button label to embed an atlas sprite (an {@code type: "object"} component). Bedrock cannot render
+     * a sprite inside text, but a SimpleForm button can show an image next to its text, so we surface the first sprite
+     * in the label as the button's icon. GeyserMC/Geyser#6499.
+     */
+    private static Optional<FormImage> iconFromLabel(Object label) {
+        NbtMap sprite = findSprite(label);
+        if (sprite == null) {
+            return Optional.empty();
+        }
+        return spriteTexturePath(sprite.getString("atlas", ""), sprite.getString("sprite", ""))
+            .map(path -> FormImage.of(FormImage.Type.PATH, path));
+    }
+
+    /**
+     * Recursively searches a label component for the first atlas sprite ({@code type: "object"} with a {@code sprite}).
+     */
+    private static NbtMap findSprite(Object tag) {
+        if (tag instanceof NbtMap map) {
+            if ("object".equals(map.getString("type", null)) && map.containsKey("sprite")) {
+                return map;
+            }
+            Object extra = map.get("extra");
+            if (extra != null) {
+                return findSprite(extra);
+            }
+        } else if (tag instanceof List<?> list) {
+            for (Object entry : list) {
+                NbtMap found = findSprite(entry);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Best-effort translation of a Java atlas sprite to the equivalent vanilla Bedrock texture path. Java lays item
+     * and block textures out under {@code textures/item} and {@code textures/block}, while Bedrock uses the pluralized
+     * {@code textures/items} and {@code textures/blocks}. Leaf names do not always match between the two editions, so
+     * an unrecognized sprite resolves to no icon (Bedrock simply renders no image) rather than a wrong one.
+     */
+    public static Optional<String> spriteTexturePath(String atlas, String sprite) {
+        if (!atlas.equals("minecraft:items") && !atlas.equals("minecraft:blocks")) {
+            return Optional.empty();
+        }
+        // Sprites may be namespaced (e.g. "minecraft:item/barrier"); we only care about the path.
+        int colon = sprite.indexOf(':');
+        if (colon != -1) {
+            sprite = sprite.substring(colon + 1);
+        }
+        int slash = sprite.indexOf('/');
+        if (slash == -1) {
+            return Optional.empty();
+        }
+        String bedrockCategory = switch (sprite.substring(0, slash)) {
+            case "item" -> "items";
+            case "block" -> "blocks";
+            default -> null;
+        };
+        if (bedrockCategory == null) {
+            return Optional.empty();
+        }
+        return Optional.of("textures/" + bedrockCategory + "/" + sprite.substring(slash + 1));
     }
 }

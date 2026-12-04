@@ -29,6 +29,7 @@ import org.cloudburstmc.nbt.NbtMap;
 import org.geysermc.cumulus.component.DropdownComponent;
 import org.geysermc.cumulus.form.CustomForm;
 import org.geysermc.cumulus.form.SimpleForm;
+import org.geysermc.cumulus.util.FormImage;
 import org.geysermc.geyser.registry.java.JavaRegistryProvider;
 import org.geysermc.geyser.session.dialog.input.ParsedInputs;
 import org.geysermc.geyser.text.GeyserLocale;
@@ -73,9 +74,9 @@ public abstract class DialogWithButtons extends Dialog {
     protected void addCustomComponents(DialogHolder holder, SimpleForm.Builder builder) {
         List<DialogButton> buttons = buttons(holder);
         for (DialogButton button : buttons) {
-            builder.button(holder.convertText(button.label()));
+            addButton(holder, builder, button);
         }
-        exitAction.ifPresent(button -> builder.button(holder.convertText(button.label())));
+        exitAction.ifPresent(button -> addButton(holder, builder, button));
 
         builder.validResultHandler(response -> {
             if (response.clickedButtonId() == buttons.size()) {
@@ -86,7 +87,15 @@ public abstract class DialogWithButtons extends Dialog {
         });
     }
 
-    @Override
+
+    private void addButton(DialogHolder holder, SimpleForm.Builder builder, DialogButton button) {
+        Optional<FormImage> icon = button.icon();
+        if (icon.isPresent()) {
+            builder.button(holder.convertText(button.label()), icon.get());
+        } else {
+            builder.button(holder.convertText(button.label()));
+        }
+    }    @Override
     protected Optional<DialogButton> onCancel() {
         return exitAction;
     }
@@ -95,3 +104,4 @@ public abstract class DialogWithButtons extends Dialog {
         return DialogButton.read(registries, map.get("exit_action"));
     }
 }
+

@@ -30,6 +30,7 @@ import net.kyori.adventure.text.Component;
 import org.cloudburstmc.nbt.NbtMap;
 import org.geysermc.cumulus.form.CustomForm;
 import org.geysermc.cumulus.form.SimpleForm;
+import org.geysermc.cumulus.util.FormImage;
 import org.geysermc.geyser.registry.java.JavaRegistryProvider;
 import org.geysermc.geyser.session.dialog.input.ParsedInputs;
 import org.geysermc.geyser.util.MinecraftKey;
@@ -59,7 +60,13 @@ public class NoticeDialog extends Dialog {
 
     @Override
     protected void addCustomComponents(DialogHolder holder, SimpleForm.Builder builder) {
-        builder.button(holder.convertText(button.map(DialogButton::label).orElseGet(() -> Component.translatable("gui.ok"))))
-            .validResultHandler(response -> holder.runButton(button, ParsedInputs.EMPTY));
+        String label = holder.convertText(button.map(DialogButton::label).orElseGet(() -> Component.translatable("gui.ok")));
+        Optional<FormImage> icon = button.flatMap(DialogButton::icon);
+        if (icon.isPresent()) {
+            builder.button(label, icon.get());
+        } else {
+            builder.button(label);
+        }
+        builder.validResultHandler(response -> holder.runButton(button, ParsedInputs.EMPTY));
     }
 }
