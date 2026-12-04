@@ -577,6 +577,7 @@ blocks/grass_carried
 blocks/grass_path_side
 blocks/grass_path_top
 blocks/grass_side
+blocks/grass_side_carried
 blocks/grass_side_snowed
 blocks/grass_top
 blocks/gravel

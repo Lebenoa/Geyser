@@ -38,6 +38,9 @@ foreach ($file in @("item_texture.json", "terrain_texture.json")) {
         }
     }
 }
+# Files that exist in the vanilla resource pack but are not aliased in either texture
+# json (verified by fetching the raw file): the pre-colored carried grass side.
+[void]$valid.Add("blocks/grass_side_carried")
 "bedrock valid paths: $($valid.Count)"
 [System.IO.File]::WriteAllText("$res\valid-textures.txt", (($valid | Sort-Object) -join "`n") + "`n")
 
@@ -140,7 +143,7 @@ $explicit = @{
     "item/candle"               = "items/candles/candle"
     "block/bricks"              = "blocks/brick"
     "block/poppy"               = "blocks/flower_rose"
-    "block/grass_block_side"    = "blocks/grass_side"
+    "block/grass_block_side"    = "blocks/grass_side_carried"
 }
 
 # Pattern rules run in order; the first rule whose generated candidate exists in the
