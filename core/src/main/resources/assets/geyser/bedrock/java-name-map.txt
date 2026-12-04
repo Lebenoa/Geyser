@@ -138,6 +138,7 @@ block/mangrove_log=blocks/mangrove_log_side
 block/mossy_cobblestone=blocks/cobblestone_mossy
 block/mossy_stone_bricks=blocks/stonebrick_mossy
 block/nether_bricks=blocks/nether_brick
+block/note_block=blocks/noteblock
 block/oak_hanging_sign=items/oak_hanging_sign
 block/oak_leaves=blocks/leaves_oak
 block/oak_log=blocks/log_oak

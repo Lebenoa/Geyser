@@ -197,7 +197,7 @@ $explicit = @{
     "block/crimson_nylium"      = "blocks/crimson_nylium_side"
     "block/warped_nylium"       = "blocks/warped_nylium_side"
     "block/cobweb"              = "blocks/web"
-    "item/note_block"          = "blocks/noteblock"
+    "block/note_block"          = "blocks/noteblock"
     "item/cocoa_beans"          = "blocks/cocoa_stage_2"
     # The legacy dye_powder_* files double as material piles: dye_powder_white IS bone meal,
     # _black is ink sac, _brown is cocoa, _blue is lapis. The modern dye pouches are the _new
