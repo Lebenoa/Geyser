@@ -286,7 +286,7 @@ $patterns = @(
     @{ rx = '^(\w+)_concrete_powder$';                        fmt = "blocks/concrete_powder_{0}" }
     @{ rx = '^(\w+)_concrete$';                               fmt = "blocks/concrete_{0}" }
     @{ rx = '^(\w+)_glazed_terracotta$';                      fmt = "blocks/glazed_terracotta_{0}" }
-    @{ rx = '^(\w+)_stained_glass_pane$';                     fmt = "blocks/glass_pane_top_{0}" }
+    @{ rx = '^(\w+)_stained_glass_pane$';                     fmt = "blocks/glass_{0}" }
     @{ rx = '^(\w+)_stained_glass$';                          fmt = "blocks/glass_{0}" }
     @{ rx = '^(\w+)_terracotta$';                             fmt = "blocks/hardened_clay_stained_{0}" }
     @{ rx = '^(\w+)_log$';                                    fmt = "blocks/log_{0}" }
