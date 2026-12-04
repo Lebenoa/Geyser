@@ -41,6 +41,14 @@ foreach ($file in @("item_texture.json", "terrain_texture.json")) {
 [void]$valid.Add("blocks/honey_side")
 [void]$valid.Add("blocks/dispenser_front_horizontal")
 [void]$valid.Add("blocks/dropper_front_horizontal")
+# Java textures shipped in the Forcetus Bedrock pack (monorepo resourcespack/bedrock,
+# textures/items/forcetus/<name>.png): vanilla Bedrock has no file for these at all, so
+# the pack provides the icon instead.
+foreach ($injected in @("bone_meal", "ink_sac", "glow_ink_sac", "turtle_scute", "azure_bluet",
+        "dark_oak_leaves", "dark_oak_sapling", "podzol_top", "quartz_pillar_top", "smooth_stone",
+        "tripwire_hook", "twisting_vines", "weeping_vines", "big_dripleaf_side")) {
+    [void]$valid.Add("items/forcetus/$injected")
+}
 "bedrock valid paths: $($valid.Count)"
 [System.IO.File]::WriteAllText("$res\valid-textures.txt", (($valid | Sort-Object) -join "`n") + "`n")
 
@@ -189,8 +197,30 @@ $explicit = @{
     "block/crimson_nylium"      = "blocks/crimson_nylium_side"
     "block/warped_nylium"       = "blocks/warped_nylium_side"
     "block/cobweb"              = "blocks/web"
-    "block/note_block"          = "blocks/noteblock"
+    "item/note_block"          = "blocks/noteblock"
     "item/cocoa_beans"          = "blocks/cocoa_stage_2"
+    # The legacy dye_powder_* files double as material piles: dye_powder_white IS bone meal,
+    # _black is ink sac, _brown is cocoa, _blue is lapis. The modern dye pouches are the _new
+    # variants (added for white/black/brown/blue only).
+    "item/white_dye"            = "items/dye_powder_white_new"
+    "item/black_dye"            = "items/dye_powder_black_new"
+    "item/brown_dye"            = "items/dye_powder_brown_new"
+    "item/blue_dye"             = "items/dye_powder_blue_new"
+    "item/bone_meal"            = "items/forcetus/bone_meal"
+    "item/ink_sac"              = "items/forcetus/ink_sac"
+    "item/glow_ink_sac"         = "items/forcetus/glow_ink_sac"
+    "item/turtle_scute"         = "items/forcetus/turtle_scute"
+    "block/azure_bluet"         = "items/forcetus/azure_bluet"
+    "block/dark_oak_leaves"     = "items/forcetus/dark_oak_leaves"
+    "block/dark_oak_sapling"    = "items/forcetus/dark_oak_sapling"
+    "block/podzol_top"          = "items/forcetus/podzol_top"
+    "block/quartz_pillar_top"   = "items/forcetus/quartz_pillar_top"
+    "block/smooth_stone"        = "items/forcetus/smooth_stone"
+    "block/tripwire_hook"       = "items/forcetus/tripwire_hook"
+    "block/twisting_vines"      = "items/forcetus/twisting_vines"
+    "block/weeping_vines"       = "items/forcetus/weeping_vines"
+    "block/big_dripleaf_side"   = "items/forcetus/big_dripleaf_side"
+    "block/flowering_azalea_side" = "blocks/azalea_leaves_flowers"
     "block/deepslate"           = "blocks/deepslate/deepslate"
     "block/cobbled_deepslate"   = "blocks/deepslate/cobbled_deepslate"
     "block/deepslate_bricks"    = "blocks/deepslate/deepslate_bricks"
