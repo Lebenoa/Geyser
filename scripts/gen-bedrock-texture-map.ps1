@@ -188,6 +188,7 @@ $explicit = @{
     "block/warped_nylium"       = "blocks/warped_nylium_side"
     "block/cobweb"              = "blocks/web"
     "block/note_block"          = "blocks/noteblock"
+    "item/cocoa_beans"          = "blocks/cocoa_stage_2"
     "block/deepslate"           = "blocks/deepslate/deepslate"
     "block/cobbled_deepslate"   = "blocks/deepslate/cobbled_deepslate"
     "block/deepslate_bricks"    = "blocks/deepslate/deepslate_bricks"

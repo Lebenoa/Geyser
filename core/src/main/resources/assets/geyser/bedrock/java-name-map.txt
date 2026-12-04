@@ -283,6 +283,7 @@ item/cave_spider_spawn_egg=items/spawn_eggs/spawn_egg_cave_spider
 item/chest_minecart=items/minecart_chest
 item/chicken=items/chicken_raw
 item/chicken_spawn_egg=items/spawn_eggs/spawn_egg_chicken
+item/cocoa_beans=blocks/cocoa_stage_2
 item/cod=items/fish_raw
 item/cod_bucket=items/bucket_cod
 item/cod_spawn_egg=items/spawn_eggs/spawn_egg_cod
