@@ -75,6 +75,10 @@ blocks/border
 blocks/brewing_stand
 blocks/brewing_stand_base
 blocks/brick
+blocks/brittle_ice_0
+blocks/brittle_ice_1
+blocks/brittle_ice_2
+blocks/brittle_ice_3
 blocks/bubble_column_down_top_a
 blocks/bubble_column_down_top_b
 blocks/bubble_column_down_top_c
@@ -107,6 +111,8 @@ blocks/cake_inner
 blocks/cake_side
 blocks/cake_top
 blocks/calcite
+blocks/calcite_pillar_side
+blocks/calcite_pillar_top
 blocks/calibrated_sculk_sensor_amethyst
 blocks/calibrated_sculk_sensor_input_side
 blocks/calibrated_sculk_sensor_top
@@ -195,8 +201,10 @@ blocks/chiseled_bookshelf_top
 blocks/chiseled_cinnabar
 blocks/chiseled_copper
 blocks/chiseled_nether_bricks
+blocks/chiseled_packed_ice
 blocks/chiseled_polished_blackstone
 blocks/chiseled_resin_bricks
+blocks/chiseled_soulshale
 blocks/chiseled_sulfur
 blocks/chiseled_tuff
 blocks/chiseled_tuff_bricks
@@ -631,7 +639,15 @@ blocks/huge_fungus/warped_stem_side
 blocks/huge_fungus/warped_stem_top
 blocks/huge_fungus/warped_trapdoor
 blocks/ice
+blocks/ice_crystal
 blocks/ice_packed
+blocks/icicle_base
+blocks/icicle_frustrum
+blocks/icicle_middle
+blocks/icicle_side
+blocks/icicle_tip
+blocks/icicle_tip_merge
+blocks/icicle_top
 blocks/iron_bars
 blocks/iron_block
 blocks/iron_ore
@@ -641,6 +657,7 @@ blocks/jigsaw_back
 blocks/jigsaw_front
 blocks/jigsaw_lock
 blocks/jigsaw_side
+blocks/jukebox_bottom
 blocks/jukebox_side
 blocks/jukebox_top
 blocks/jungle_shelf
@@ -777,6 +794,7 @@ blocks/oxidized_copper_lantern
 blocks/oxidized_copper_trapdoor
 blocks/oxidized_cut_copper
 blocks/oxidized_lightning_rod
+blocks/packed_ice_bricks
 blocks/packed_mud
 blocks/pale_hanging_moss_middle
 blocks/pale_hanging_moss_tip
@@ -831,6 +849,9 @@ blocks/polished_basalt_side
 blocks/polished_basalt_top
 blocks/polished_blackstone
 blocks/polished_blackstone_bricks
+blocks/polished_calcite
+blocks/polished_calcite_bricks
+blocks/polished_calcite_slab_side
 blocks/polished_cinnabar
 blocks/polished_sulfur
 blocks/polished_tuff
@@ -1025,6 +1046,7 @@ blocks/sniffer_egg_very_cracked_south
 blocks/sniffer_egg_very_cracked_top
 blocks/sniffer_egg_very_cracked_west
 blocks/snow
+blocks/snow_bricks
 blocks/soul_campfire
 blocks/soul_campfire_log_lit
 blocks/soul_fire_0
@@ -1654,6 +1676,9 @@ items/honeycomb
 items/hopper
 items/host_armor_trim_smithing_template
 items/howl_pottery_sherd
+items/ice_ball
+items/ice_crystal
+items/icicle
 items/iron_axe
 items/iron_boots
 items/iron_chestplate
@@ -1743,6 +1768,7 @@ items/mushroom_stew
 items/music_disc_bounce
 items/music_disc_creator
 items/music_disc_creator_music_box
+items/music_disc_flurry
 items/music_disc_lava_chicken
 items/music_disc_precipice
 items/music_disc_relic
@@ -1813,6 +1839,7 @@ items/potion_bottle_digSpeed
 items/potion_bottle_drinkable
 items/potion_bottle_empty
 items/potion_bottle_fireResistance
+items/potion_bottle_freezing
 items/potion_bottle_harm
 items/potion_bottle_heal
 items/potion_bottle_healthBoost
@@ -1824,6 +1851,7 @@ items/potion_bottle_levitation
 items/potion_bottle_lingering
 items/potion_bottle_lingering_damageBoost
 items/potion_bottle_lingering_fireResistance
+items/potion_bottle_lingering_freezing
 items/potion_bottle_lingering_harm
 items/potion_bottle_lingering_heal
 items/potion_bottle_lingering_infested
@@ -1859,6 +1887,7 @@ items/potion_bottle_splash_damageBoost
 items/potion_bottle_splash_digSlowdown
 items/potion_bottle_splash_digSpeed
 items/potion_bottle_splash_fireResistance
+items/potion_bottle_splash_freezing
 items/potion_bottle_splash_harm
 items/potion_bottle_splash_heal
 items/potion_bottle_splash_healthBoost
@@ -1988,6 +2017,7 @@ items/spawn_eggs/spawn_egg_endermite
 items/spawn_eggs/spawn_egg_evoker
 items/spawn_eggs/spawn_egg_fox
 items/spawn_eggs/spawn_egg_frog
+items/spawn_eggs/spawn_egg_frostbite
 items/spawn_eggs/spawn_egg_ghast
 items/spawn_eggs/spawn_egg_glow_squid
 items/spawn_eggs/spawn_egg_goat
@@ -2075,6 +2105,7 @@ items/sweet_berries
 items/tide_armor_trim_smithing_template
 items/tipped_arrow
 items/tipped_arrow_fireres
+items/tipped_arrow_freezing
 items/tipped_arrow_harm
 items/tipped_arrow_healing
 items/tipped_arrow_infested
