@@ -2,7 +2,7 @@ name: Merge upstream master weekly
 
 on:
   schedule:
-    - cron: "0 3 * * 1"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
