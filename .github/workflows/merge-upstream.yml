@@ -5,6 +5,9 @@ on:
     - cron: "0 3 * * 1"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   merge-upstream:
     runs-on: ubuntu-latest
@@ -17,7 +20,20 @@ jobs:
         run: |
           git remote add upstream https://github.com/GeyserMC/Geyser.git
           git fetch upstream master
+      - name: Configure git identity
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
       - name: Merge upstream master
         run: git merge upstream/master --no-edit
+      - name: Warn when the push token is missing
+        if: ${{ secrets.GEYSER_PUSH_TOKEN == '' }}
+        run: |
+          echo "::warning::GEYSER_PUSH_TOKEN secret is not set. Schedule runs cannot push (the schedule GITHUB_TOKEN is read-only), so add a fine-grained PAT (Contents: Read+Write on this repo) as the GEYSER_PUSH_TOKEN secret; workflow_dispatch runs push with the default token instead."
       - name: Push
-        run: git push
+        run: |
+          if [ -n "${{ secrets.GEYSER_PUSH_TOKEN }}" ]; then
+            git push "https://x-access-token:${{ secrets.GEYSER_PUSH_TOKEN }}@github.com/Lebenoa/Geyser.git" master
+          else
+            git push
+          fi

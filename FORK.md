@@ -50,6 +50,11 @@ git rebase origin/master          # or merge; resolve in the 4 touched files
 
 The 4-file surface is small; the only historical conflict was dialog-class refactoring.
 
+The weekly upstream merge is automated by `.github/workflows/merge-upstream.yml`
+(Mon 03:00 UTC, or on demand via workflow_dispatch). Scheduled runs push with the
+`GEYSER_PUSH_TOKEN` secret (a fine-grained PAT with Contents: Read+Write on this
+repo) — without it the run merges on the runner and warns instead of pushing.
+
 ## Deployment target
 
 `bootstrap/velocity/build/libs/Geyser-Velocity.jar` → the Velocity proxy's
