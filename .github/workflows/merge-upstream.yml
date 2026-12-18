@@ -2,7 +2,7 @@ name: Merge upstream master weekly
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "0 3 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -11,8 +11,6 @@ permissions:
 jobs:
   merge-upstream:
     runs-on: ubuntu-latest
-    env:
-      PUSH_TOKEN: ${{ secrets.GEYSER_PUSH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,12 +27,4 @@ jobs:
       - name: Merge upstream master
         run: git merge upstream/master --no-edit
       - name: Push
-        run: |
-          if [ -n "$PUSH_TOKEN" ]; then
-            git push "https://x-access-token:${PUSH_TOKEN}@github.com/Lebenoa/Geyser.git" master
-          else
-            echo "::warning::GEYSER_PUSH_TOKEN secret is not set. Schedule runs cannot push (their GITHUB_TOKEN is read-only), so the merge would only exist on this runner. Add a fine-grained PAT (Contents: Read+Write on this repo) as the GEYSER_PUSH_TOKEN secret; workflow_dispatch runs push with the default token instead."
-            git push
-          fi
-        env:
-          PUSH_TOKEN: ${{ secrets.GEYSER_PUSH_TOKEN }}
+        run: git push

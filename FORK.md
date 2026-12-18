@@ -51,9 +51,12 @@ git rebase origin/master          # or merge; resolve in the 4 touched files
 The 4-file surface is small; the only historical conflict was dialog-class refactoring.
 
 The weekly upstream merge is automated by `.github/workflows/merge-upstream.yml`
-(Mon 03:00 UTC, or on demand via workflow_dispatch). Scheduled runs push with the
-`GEYSER_PUSH_TOKEN` secret (a fine-grained PAT with Contents: Read+Write on this
-repo) — without it the run merges on the runner and warns instead of pushing.
+(Mon 03:00 UTC, or on demand via workflow_dispatch; schedule runs can lag by
+hours). The run pushes with its own `GITHUB_TOKEN`, which is why the file declares
+`permissions: contents: write` — this repository's default workflow permissions
+are read-only. If a Monday run ever fails to push with a 403, re-add a
+fine-grained PAT (Contents: Read+Write on this repo) as the `GEYSER_PUSH_TOKEN`
+secret and use it in the Push step.
 
 ## Deployment target
 
