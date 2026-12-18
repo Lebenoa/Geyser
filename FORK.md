@@ -36,7 +36,7 @@ JDK 21 (Geyser's Lombok does not tolerate newer JDKs; the bundled toolchain targ
 
 ```bash
 export JAVA_HOME=/path/to/jdk-21
-./gradlew :bootstrap:velocity:shadowJar
+./gradlew :velocity:shadowJar
 # → bootstrap/velocity/build/libs/Geyser-Velocity.jar
 ```
 
